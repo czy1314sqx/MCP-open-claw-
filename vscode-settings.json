@@ -1,0 +1,13 @@
+{
+  "claudeCode.environmentVariables": [],
+  "claudeCode.disableLoginPrompt": true,
+  "claudeCode.preferredLocation": "panel",
+  "custom-ui-style.stylesheet": {
+    ".rendered-markdown": "font-size: 14px !important;",
+    ".interactive-session-item": "font-size: 14px !important;",
+    ".interactive-response": "font-size: 14px !important;",
+    ".anysphere-markdown-container-root": "font-size: 14px !important; line-height: 1.4;",
+    ".monaco-editor.no-user-select .view-lines": "font-size: 16px !important; line-height: 1.4;"
+  },
+  "security.workspace.trust.untrustedFiles": "open"
+}

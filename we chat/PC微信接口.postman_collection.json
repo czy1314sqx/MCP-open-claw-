@@ -1,0 +1,307 @@
+{
+	"info": {
+		"_postman_id": "3136f824-6754-4332-bcb0-476745b8a3bf",
+		"name": "PC微信接口",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "登陆与退出",
+			"item": [
+				{
+					"name": "查询端口是否被占用",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"CheckPort\": \"30001\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{host}}:{{mgr_port}}/Get_PortOccupiedInfo",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{mgr_port}}",
+							"path": ["Get_PortOccupiedInfo"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "启动微信_无代理",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"StartPort\": \"30001\",\r\n    \"RDV\":\"127f78e3\",\r\n    \"CallBackURL\":\"\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{host}}:{{mgr_port}}/StartWechat",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{mgr_port}}",
+							"path": ["StartWechat"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "获取微信登陆状态",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://{{host}}:{{port}}/IsLoginStatus",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{port}}",
+							"path": ["IsLoginStatus"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "获取登陆二维码图片",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://{{host}}:{{port}}/GetLoginQRCode",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{port}}",
+							"path": ["GetLoginQRCode"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "退出登录",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://{{host}}:{{port}}/Logout",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{port}}",
+							"path": ["Logout"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "退出微信",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://{{host}}:{{port}}/ExitWeChat",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{port}}",
+							"path": ["ExitWeChat"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "个人信息管理",
+			"item": [
+				{
+					"name": "获取个人详细信息",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://{{host}}:{{port}}/GetSelfLoginInfo",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{port}}",
+							"path": ["GetSelfLoginInfo"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "获取本人二维码",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://{{host}}:{{port}}/GetQRCode",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{port}}",
+							"path": ["GetQRCode"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "消息管理",
+			"item": [
+				{
+					"name": "发送文本",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"wxid\": \"filehelper\",\r\n    \"msg\": \"测试消息\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{host}}:{{port}}/SendTextMsg",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{port}}",
+							"path": ["SendTextMsg"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "发送图片_本地",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"wxid\": \"filehelper\",\r\n    \"picpath\": \"C:\\\\test.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{host}}:{{port}}/SendPicMsg",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{port}}",
+							"path": ["SendPicMsg"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "发送文件",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"wxid\": \"filehelper\",\r\n    \"filepath\": \"C:\\\\test.pdf\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{host}}:{{port}}/SendFileMsg",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{port}}",
+							"path": ["SendFileMsg"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "通讯录管理",
+			"item": [
+				{
+					"name": "获取好友和群清单",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"type\": \"1\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{host}}:{{port}}/GetFriendAndChatRoomList",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{port}}",
+							"path": ["GetFriendAndChatRoomList"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "数据库管理",
+			"item": [
+				{
+					"name": "获取本地数据库密钥",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://{{host}}:{{port}}/GetDBPwd",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{port}}",
+							"path": ["GetDBPwd"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "查询数据库",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"dbname\":\"MSG0.db\",\r\n    \"sql\":\"SELECT * FROM MSG LIMIT 10\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{host}}:{{port}}/QueryDB",
+							"protocol": "http",
+							"host": ["{{host}}"],
+							"port": "{{port}}",
+							"path": ["QueryDB"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

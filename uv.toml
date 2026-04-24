@@ -1,0 +1,7 @@
+# 1. CPython 代理配置（用于加速 `uv python install` 下载 Python 解释器）
+python-install-mirror = "https://cnb.cool/astral-sh/python-build-standalone/-/releases/download/"
+
+# 2. PyPI 源配置（用于加速 `uv add` 下载第三方包）
+[[index]]
+url = "https://mirrors.cloud.tencent.com/pypi/simple"
+default = true

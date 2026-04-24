@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "wechat": {
+      "command": "C:\\Users\\YUE\\.bun\\bin\\bunx.exe",
+      "args": [
+        "mcp-wechat-server"
+      ]
+    }
+  }
+}
